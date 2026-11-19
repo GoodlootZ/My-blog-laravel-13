@@ -60,7 +60,7 @@ class PostService
     {
         return DB::transaction(function() use ($post, $data){
             $newImage = $data['image']?? null;//Если меняем изображение
-            $removeImage = $data['remove_image']??false;//Или удаляем
+            $removeImage = (bool)($data['remove_image']??false);//Или удаляем
             unset($data['image'], $data['remove_image']);
 
             $data['is_published'] = (bool)($data['is_published']??false);// Пользователь может опубликовать или скрыть пост
@@ -75,7 +75,7 @@ class PostService
 
             $post->update($data);
 
-            if($removeImage && $post->image) {
+            if($removeImage && ($post->image)) {
                 Storage::disk('public')->delete($post->image);
                 $post->image=null;
             }

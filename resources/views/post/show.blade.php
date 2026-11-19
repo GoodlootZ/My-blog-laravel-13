@@ -17,6 +17,10 @@
     <label for="body" class="record-label">Текст записи:</label>
     <p class="record-value" name="body" id="body">{{ $post->body }}</p>
 
+    @if($post->image)
+    <img src="{{ Storage::url($post->image) }}" alt="Изображение">
+    @endif
+
     @if($post->is_published)
     <label for="published_at" class="record-label">Опубликовано </label>
     <p class="record-value" name="published_at" id="published_at">{{ $post->published_at }}</p>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\storePostRequest;
+use App\Http\Requests\updatePostRequest;
 use App\Models\PostModel;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -44,7 +45,7 @@ class PostController extends Controller
         return view('post.edit', compact('post'));
     }
 
-    public function update(storePostRequest $request, PostModel $post)
+    public function update(updatePostRequest $request, PostModel $post)
     {
         $data = $request->validated();
 

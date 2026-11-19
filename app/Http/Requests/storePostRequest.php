@@ -29,7 +29,7 @@ class storePostRequest extends FormRequest
             'body'=>'required|string|min:1|max:255',
             'is_published'=>'nullable',
             'published_at'=>'nullable|date',
-            'image'=>'nullable|string'
+            'image'=>'nullable|image|mimes:jpg,jpeg,png,webp|max:5120'
         ];
     }
 

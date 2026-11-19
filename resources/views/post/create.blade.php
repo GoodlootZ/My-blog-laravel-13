@@ -6,19 +6,22 @@
 
 @section('content')
 
-<form action="{{ route('posts.store') }}" method="POST" class="crud-form">
+<form action="{{ route('posts.store') }}" method="POST" class="crud-form" enctype="multipart/form-data">
     @csrf
-    <label for="title" class="form-group">Введите название записи</label>
-    <input type="text" name="title" id="title">
+    <label for="title" class="form-group">Введите название</label>
+    <input type="text" name="title" id="title" value="{{ old('title') }}">
 
-    <label for="anons" class="form-group">Введите анонс записи</label>
-    <input type="text" name="anons" id="anons">
+    <label for="anons" class="form-group">Введите анонс</label>
+    <input type="text" name="anons" id="anons" value="{{ old('anons') }}">
 
-    <label for="body" class="form-group">Введите текст записи</label>
-    <textarea name="body" id="body"></textarea>
+    <label for="body" class="form-group">Введите текст</label>
+    <textarea name="body" id="body">{{ old('body') }}</textarea>
+
+    <label for="image">Изображение</label>
+    <input type="file" name="image" id="image" accept="image/*">
 
     <label for="is_published" class="form-group">Опубликовать сейчас</label>
-    <input type="checkbox" name="is_published" id="is_published">
+    <input type="checkbox" name="is_published" id="is_published" @checked(old('is_published'))>
 
     <div class="form-actions">
         <input type="submit" class="btn " value="Создать">

@@ -20,8 +20,9 @@
         <textarea name="body" id="body" >{{ $post->body }}</textarea>
 
         <label for="is_published">Опубликовать сейчас</label>
-        <input type="checkbox" name="is_published" id="is_published" value="{{ $post->is_published }}">
+        <input type="checkbox" name="is_published" id="is_published" @checked(old('is_published', $post->is_published))>
     </div>
+
 
     <div class="form-actions">
         <input type="submit" class="btn" value="Изменить">

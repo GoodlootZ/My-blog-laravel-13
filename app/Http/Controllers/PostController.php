@@ -29,7 +29,7 @@ class PostController extends Controller
 
         $post = PostService::storePost($data);
 
-        return redirect()->route('posts.show', $post)->with('message','Пост успешно создан');
+        return redirect()->route('posts.show', $post)->with('messages','Пост успешно создан');
     }
 
 
@@ -50,7 +50,7 @@ class PostController extends Controller
 
         $updatedPost = PostService::updatePost($post, $data);
 
-        return redirect()->route('posts.show', $updatedPost)->with('message','Пост успешно изменен');
+        return redirect()->route('posts.show', $updatedPost)->with('messages','Пост успешно изменен');
     }
 
 
@@ -58,6 +58,6 @@ class PostController extends Controller
     {
         PostService::deletePost($post);
 
-        return redirect()->route('posts.index')->with('message','Пост успешно удалён');
+        return redirect()->route('posts.index')->with('messages','Пост успешно удалён');
     }
 }

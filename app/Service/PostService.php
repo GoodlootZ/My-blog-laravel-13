@@ -70,9 +70,8 @@ class PostService
                 $data['published_at'] = now()->format('Y-m-d\TH:i');
             }
             else{
-                unset($data['published_at']);
+                $data['published_at']=null;
             }
-
 
             $post->update($data);
 

@@ -5,15 +5,21 @@ namespace App\Http\Controllers;
 use App\Http\Requests\storePostRequest;
 use App\Http\Requests\updatePostRequest;
 use App\Models\PostModel;
+use App\Repositories\Interface\PostRepositoryInterface;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use App\Service\PostService;
 
 class PostController extends Controller
 {
-    public function index(): View
+
+    public function __construct(
+        private PostRepositoryInterface $posts
+    ){}
+
+    public function index(Request $request): View
     {
-        $posts = PostModel::all();
+        $posts = $this->posts->getPublishedPaginated($request->q,4);
 
         return view('post.index',  compact('posts'));
     }

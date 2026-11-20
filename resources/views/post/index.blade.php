@@ -1,13 +1,19 @@
 @extends('layout.main')
 
 @section('title')
-Управление постами
+Наши записи
 @endsection
 
 @section('content')
 
 <main>
-    <table border="3" class="crud-table table-wrapper">
+    <div>
+        <form action="{{ route('posts.index') }}" method="GET">
+            <input type="text" name="q" placeholder="Что вы ищете?" value="{{ request('q') }}">
+            <input type="submit" value="Найти">
+        </form>
+    </div>
+    <table class="crud-table table-wrapper">
         <thead>
             <tr>
                 <th>Id</th>
@@ -36,14 +42,20 @@
                 <td >{{ $post->body }}</td>
                 <td >{{ $post->is_published }}</td>
                 <td >{{ $post->published_at }}</td>
-                <td >{{ $post->image }}</td>
+                <td >@if ($post->image && Storage::disk('public')->exists($post->image))
+                        <img
+                            src="{{ Storage::url($post->image) }}"
+                            alt="{{ $post->title }}"
+                        >
+                    @endif
+                </td>
                 <td >{{ $post->user_id }}</td>
                 <td>{{ $post->created_at}}</td>
                 <td>{{ $post->updated_at}}</td>
                 <td><a href="{{ route('posts.show', $post)}}" class="btn">Подробнее</a></td>
-                <td><a href="{{ route('posts.edit', $post)}}" class="btn btn-edit">Редактировать</a></td>
+                <td><a href="{{ route('admin.posts.edit', $post)}}" class="btn btn-edit">Редактировать</a></td>
                 <td>
-                    <form action="{{ route('posts.destroy', $post) }}" method="POST">
+                    <form action="{{ route('admin.posts.destroy', $post) }}" method="POST">
                         @csrf
                         @method('DELETE')
                         <input type="submit" class="btn btn-delete" value="Удалить">
@@ -56,10 +68,10 @@
 
 </main>
 <div class="pagination-wrapper">
-
+    {{ $posts->links() }}
 </div>
 <br>
-<a href="{{ route('posts.create') }}" class="btn">Создать</a>
+<a href="{{ route('admin.posts.create') }}" class="btn">Создать</a>
 
 @include('include.errors')
 @include('include.messages')

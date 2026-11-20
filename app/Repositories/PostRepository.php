@@ -2,7 +2,7 @@
 
 namespace App\Repositories;
 
-use App\Perositories\Interface\PostRepositoryInterface;
+use App\Repositories\Interface\PostRepositoryInterface;
 use App\Models\PostModel;
 use Illuminate\Pagination\LengthAwarePaginator;
 
@@ -13,7 +13,8 @@ class PostRepository implements PostRepositoryInterface
     public function getPublishedPaginated(?string $search, int $perPage): LengthAwarePaginator
     {
         //Отображение постов с функцией поиска
-        $query = PostModel::where('is_published',true);
+        $query = PostModel::where('is_published','!=',null);
+        //$query = PostModel::where('is_published',true); //ЗАМЕНИТЬ ПОТОМ!!!!
 
         if ($search = trim((string)$search)){
             $query->where(function ($q) use ($search){

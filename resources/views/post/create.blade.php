@@ -6,7 +6,7 @@
 
 @section('content')
 
-<form action="{{ route('posts.store') }}" method="POST" class="crud-form" enctype="multipart/form-data">
+<form action="{{ route('admin.posts.store') }}" method="POST" class="crud-form" enctype="multipart/form-data">
     @csrf
     <label for="title" class="form-group">Введите название</label>
     <input type="text" name="title" id="title" value="{{ old('title') }}">

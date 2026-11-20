@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Perositories\Interface;
+namespace App\Repositories\Interface;
 
 use App\Models\PostModel;
 use Illuminate\Pagination\LengthAwarePaginator;

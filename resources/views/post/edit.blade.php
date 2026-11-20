@@ -5,7 +5,7 @@
 @endsection
 
 @section('content')
-<form action="{{ route('posts.update', $post ) }}" method="POST" class="crud-form" enctype="multipart/form-data">
+<form action="{{ route('admin.posts.update', $post ) }}" method="POST" class="crud-form" enctype="multipart/form-data">
     @csrf
     @method('PUT')
 

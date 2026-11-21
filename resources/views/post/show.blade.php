@@ -15,7 +15,7 @@
             @if($post->image && Storage::disk('public')->exists($post->image))
                 <img src="{{ Storage::url($post->image) }}"
                      alt="{{ $post->title }}"
-                     class="max-h-[500px] w-full object-cover">
+                     class="max-h-[500px] w-full object-contain">
             @endif
 
             <div class="p-6 sm:p-10">

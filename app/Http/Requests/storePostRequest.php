@@ -26,7 +26,7 @@ class storePostRequest extends FormRequest
             'slug'=>'nullable|string',
             'title'=>'required|string|min:1|max:255',
             'anons'=>'required|string|min:1|max:255',
-            'body'=>'required|string|min:1|max:255',
+            'body'=>'required|string|min:1|max:1000',
             'is_published'=>'nullable',
             'published_at'=>'nullable|date',
             'image'=>'nullable|image|mimes:jpg,jpeg,png,webp|max:5120'

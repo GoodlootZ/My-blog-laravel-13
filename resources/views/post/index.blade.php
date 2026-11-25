@@ -127,6 +127,17 @@
             </a>
         </div>
 
+        <form action="{{ route('logout') }}" method="POST" class="mt-8 flex justify-center">
+            @csrf
+
+            <input
+                type="submit"
+                @auth value="Выйти из аккаута" @endauth
+                @guest value="Войти в аккаут" @endguest
+                class="rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-500"
+            >
+        </form>
+
         @include('include.errors')
         @include('include.messages')
 

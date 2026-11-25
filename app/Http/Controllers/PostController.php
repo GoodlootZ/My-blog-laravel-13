@@ -12,16 +12,23 @@ use App\Service\PostService;
 
 class PostController extends Controller
 {
-
     public function __construct(
+        private PostService $service,
         private PostRepositoryInterface $posts
     ){}
 
     public function index(Request $request): View
     {
-        $posts = $this->posts->getPublishedPaginated($request->q,4);
+        $posts = $this->posts->getPublishedPaginated($request->q, 4);
 
         return view('post.index',  compact('posts'));
+    }
+
+    public function adminIndex(Request $request): View
+    {
+        $posts = $this->posts->getPaginated($request->q, 4);
+
+        return view('post.adminindex',  compact('posts'));
     }
 
     public function create(): View
@@ -29,42 +36,38 @@ class PostController extends Controller
         return view('post.create');
     }
 
+    public function show(PostModel $post): View
+    {
+        return view('post.show', compact('post'));
+    }
+
+    public function edit(PostModel $post): View
+    {
+        return view('post.edit', compact('post'));
+    }
 
     public function store(storePostRequest $request)
     {
         $data = $request->validated();
 
-        $post = PostService::storePost($data);
+        $post = $this->service->storePost($data);
 
         return redirect()->route('posts.show', $post)->with('messages','Пост успешно создан');
-    }
-
-
-    public function show(PostModel $post)
-    {
-        return view('post.show', compact('post'));
-    }
-
-
-    public function edit(PostModel $post)
-    {
-        return view('post.edit', compact('post'));
     }
 
     public function update(updatePostRequest $request, PostModel $post)
     {
         $data = $request->validated();
 
-        $updatedPost = PostService::updatePost($post, $data);
+        $updatedPost = $this->service->updatePost($post, $data);
 
-        return redirect()->route('posts.show', $updatedPost)->with('messages','Пост успешно изменен');
+        return redirect()->route('posts.show', $updatedPost)->with('messages','Пост успешно изменён');
     }
-
 
     public function destroy(PostModel $post)
     {
-        PostService::deletePost($post);
+        $this->service->deletePost($post);
 
-        return redirect()->route('posts.index')->with('messages','Пост успешно удалён');
+        return redirect()->back()->with('messages','Пост успешно удалён');
     }
 }

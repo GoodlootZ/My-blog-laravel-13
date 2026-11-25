@@ -77,7 +77,7 @@
                     Редактировать
                 </a>
 
-                <a href="{{ route('posts.index') }}"
+                <a href="{{ url()->previous() }}"
                    class="rounded-xl border border-gray-600 px-5 py-3 font-medium text-gray-300 transition hover:border-gray-500 hover:bg-gray-700">
                     Вернуться на главную
                 </a>

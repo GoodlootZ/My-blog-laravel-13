@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Override;
 
 class storePostRequest extends FormRequest
 {
@@ -27,7 +28,7 @@ class storePostRequest extends FormRequest
             'title'=>'required|string|min:1|max:255',
             'anons'=>'required|string|min:1|max:255',
             'body'=>'required|string|min:1|max:1000',
-            'is_published'=>'nullable',
+            'is_published'=>'sometimes|boolean',
             'published_at'=>'nullable|date',
             'image'=>'nullable|image|mimes:jpg,jpeg,png,webp|max:5120'
         ];
@@ -39,5 +40,13 @@ class storePostRequest extends FormRequest
         return [
             //
         ];
+    }
+
+    #[Override]
+    public function prepareForValidation()
+    {
+        $this->merge([
+            'is_published' => $this->boolean('is_published')
+        ]);
     }
 }

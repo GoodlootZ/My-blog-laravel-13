@@ -27,10 +27,10 @@ class updatePostRequest extends FormRequest
             'title'=>'required|string|min:1|max:255',
             'anons'=>'required|string|min:1|max:255',
             'body'=>'required|string|min:1|max:1000',
-            'is_published'=>'nullable',
+            'is_published'=>'sometimes|boolean',
             'published_at'=>'nullable|date',
             'image'=>'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
-            'remove_image'=>'nullable'
+            'remove_image'=>'sometimes|boolean'
         ];
     }
 
@@ -40,5 +40,13 @@ class updatePostRequest extends FormRequest
         return [
             //
         ];
+    }
+
+    public function prepareForValidation()
+    {
+        $this->merge([
+            'is_published' => $this->boolean('is_published'),
+            'remove_image' => $this->boolean('remove_image')
+        ]);
     }
 }

@@ -2,8 +2,6 @@
 
 namespace App\Service;
 
-use App\Http\Requests\storePostRequest;
-use App\Http\Requests\updatePostRequest;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 use App\Models\PostModel;
@@ -26,7 +24,7 @@ class PostService
         return $slug;
     }
 
-    public static function storePost(array $data): PostModel
+    public function storePost(array $data): PostModel
     {
 
         return DB::transaction(function() use ($data){
@@ -56,7 +54,7 @@ class PostService
     }
 
 
-    public static function updatePost(PostModel $post, array $data): PostModel
+    public function updatePost(PostModel $post, array $data): PostModel
     {
         return DB::transaction(function() use ($post, $data){
             $newImage = $data['image']?? null;//Если меняем изображение

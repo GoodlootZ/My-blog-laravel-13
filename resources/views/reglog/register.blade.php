@@ -24,6 +24,7 @@
 </form>
 
 <a href="{{ route('login') }}">Уже есть аккаунт? Войдите!</a>
+<a href="{{ route('password.request') }}">Забыли пароль?</a>
 
 @include('include.errors')
 @include('include.messages')

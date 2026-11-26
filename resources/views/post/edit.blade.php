@@ -122,6 +122,11 @@
 
                 <a href="{{ route('admin.adminIndex') }}"
                    class="rounded-xl border border-gray-600 px-6 py-3 text-center font-medium text-gray-300 transition hover:border-gray-500 hover:bg-gray-700">
+                    Вернуться к панели
+                </a>
+
+                <a href="{{ route('posts.index') }}"
+                   class="rounded-xl border border-gray-600 px-6 py-3 text-center font-medium text-gray-300 transition hover:border-gray-500 hover:bg-gray-700">
                     Вернуться на главную
                 </a>
 

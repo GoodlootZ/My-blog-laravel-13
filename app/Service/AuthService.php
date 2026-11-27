@@ -17,11 +17,15 @@ class AuthService implements AuthServiceInterface
 
     public function register(array $data): User
     {
-        return User::create([
+        $user = User::create([
             'name'=>$data['name'],
             'email'=>$data['email'],
             'password'=>$data['password']
         ]);
+
+        $user->sendEmailVerificationNotification();
+
+        return $user;
     }
 
     public function logout(): void

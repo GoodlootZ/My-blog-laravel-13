@@ -7,7 +7,7 @@
 @section('content')
 <p>Востановление пароля</p>
 <form action="forgot-password" method="POST">
-
+    @csrf
     <label for="email">Введите почту от аккаунта:</label>
     <input type="email" name="email" required autocomplete="email" value="{{ @old('email') }}">
 

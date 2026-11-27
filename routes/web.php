@@ -6,6 +6,7 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\ResetPasswordController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
 Route::get('/',function(){
     return redirect('posts');
@@ -39,4 +40,26 @@ Route::middleware('guest')->group(function() {
     Route::get('/reset-password/{token}',[ResetPasswordController::class,'showResetForm'])->name('password.reset');
     Route::post('/reset-password',[ResetPasswordController::class,'resetPassword'])->name('password.update');
 
+});
+
+//Стандарт laravel
+Route::middleware('auth')->group(function(){
+    Route::get('/email/verify',function(){
+        return view('post.verify-email');
+    })->name('verification.notice');
+
+    Route::get('/email/verify/{id}/{hash}',function(EmailVerificationRequest  $request){
+        $request->fulfill();
+
+        return redirect('/');
+    })->middleware('signed')->name('verification.verify');
+
+    Route::post('/email/verification-notification',function(\Illuminate\Http\Request $request){
+        $request->user()->sendEmailVerificationNotification();
+
+        return redirect()->route('verification.notice')->with('messages','Письмо для подтверждения отправлено');
+    })->name('verification.send');
+
+    //Route::middleware('verified')->group();
+    //Только для пользователей с подтвержденным email
 });

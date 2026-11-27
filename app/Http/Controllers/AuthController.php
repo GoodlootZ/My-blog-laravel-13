@@ -10,7 +10,7 @@ use App\Repositories\Interface\AuthServiceInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 class AuthController extends Controller
 {
     public function __construct(
@@ -50,7 +50,7 @@ class AuthController extends Controller
         //Новая сессия
         $request->session()->regenerate();
 
-        return redirect()->route('posts.index')->with('messages','Регистрация успешна');
+        return redirect()->route('verification.notice')->with('messages','Регистрация успешна');
     }
 
     public function logout(): RedirectResponse

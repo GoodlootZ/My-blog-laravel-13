@@ -7,7 +7,7 @@
 @section('content')
 <p>Регистрация</p>
 <form action="register" method="POST">
-
+    @csrf
     <label for="name">Введите имя:</label>
     <input type="text" name="name" required autocomplete="name" value="{{ @old('name') }}">
 

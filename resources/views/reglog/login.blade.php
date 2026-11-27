@@ -7,7 +7,7 @@
 @section('content')
 <p>Вход</p>
 <form action="login" method="POST">
-
+    @csrf
     <label for="email">Введите почту:</label>
     <input type="email" name="email" required autocomplete="email" value="{{ @old('email') }}">
 

@@ -7,7 +7,7 @@
 @section('content')
 <p>Востановление пароля</p>
 <form action="{{ route('password.update') }}" method="POST">
-
+    @csrf
     <input type="hidden" name="token" value="{{ $token }}" >
 
     <label for="email">Введите почту:</label>

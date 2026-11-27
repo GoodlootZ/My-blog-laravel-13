@@ -65,7 +65,7 @@
                     <th class="px-4 py-4">ХэшПароля</th>
                     <th class="px-4 py-4">Роль</th>
                     <th class="px-4 py-4">Создано</th>
-                    <th class="px-4 py-4">Изменено</th>
+                    <th class="px-4 py-4">Подтверждено</th>
                     <th class="px-4 py-4">Действия</th>
                 </tr>
             </thead>
@@ -100,7 +100,7 @@
                         </td>
 
                         <td class="px-4 py-4 text-gray-400">
-                            {{ $user->updated_at }}
+                            {{ $user->email_verified_at }}
                         </td>
 
                         <td class="px-4 py-4 text-gray-400">

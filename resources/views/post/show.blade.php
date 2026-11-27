@@ -47,9 +47,43 @@
 
                     @else
 
-                        <p class="text-sm text-yellow-500">
+                        <p class="text-sm text-yellow-500 mb-10">
                             Ещё не опубликовано
                         </p>
+
+                    @endif
+
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4">
+
+                    <a href="{{ route('posts.index') }}"
+                    class="inline-block rounded-xl border border-gray-600 px-5 py-3 font-medium text-gray-300 transition hover:border-gray-500 hover:bg-gray-700">
+                        Вернуться на главную
+                    </a>
+
+                    @if (auth()->user()?->role === \App\Enum\UserRole::ADMIN)
+
+                        <form action="{{ route('admin.posts.destroy', $post) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+
+                            <input
+                                type="submit"
+                                value="Удалить"
+                                class="cursor-pointer rounded-xl border border-red-900/60 px-5 py-3 font-medium text-red-400 transition hover:border-red-500 hover:bg-red-500/10"
+                            >
+                        </form>
+
+                        <a href="{{ route('admin.posts.edit', $post) }}"
+                        class="inline-block rounded-xl bg-blue-600 px-5 py-3 font-medium text-white transition hover:bg-blue-500">
+                            Редактировать
+                        </a>
+
+                        <a href="{{ route('admin.adminIndex') }}"
+                        class="inline-block rounded-xl bg-blue-600 px-5 py-3 font-medium text-white transition hover:bg-blue-500">
+                            К админ-панели
+                        </a>
 
                     @endif
 
@@ -59,32 +93,7 @@
 
         </article>
 
-        <form action="{{ route('admin.posts.destroy', $post) }}"
-              method="POST"
-              class="mt-6">
 
-            @csrf
-            @method('DELETE')
-
-            <div class="flex flex-wrap gap-3">
-
-                <input type="submit"
-                       value="Удалить"
-                       class="cursor-pointer rounded-xl border border-red-900/60 px-5 py-3 font-medium text-red-400 transition hover:border-red-500 hover:bg-red-500/10">
-
-                <a href="{{ route('admin.posts.edit', $post) }}"
-                   class="rounded-xl bg-blue-600 px-5 py-3 font-medium text-white transition hover:bg-blue-500">
-                    Редактировать
-                </a>
-
-                <a href="{{ url()->previous() }}"
-                   class="rounded-xl border border-gray-600 px-5 py-3 font-medium text-gray-300 transition hover:border-gray-500 hover:bg-gray-700">
-                    Вернуться на главную
-                </a>
-
-            </div>
-
-        </form>
 
         @include('include.errors')
         @include('include.messages')

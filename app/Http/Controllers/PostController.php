@@ -26,9 +26,9 @@ class PostController extends Controller
 
     public function adminIndex(Request $request): View
     {
-        $posts = $this->posts->getPaginated($request->q, 4);
+        $posts = $this->posts->getPaginated($request->q, 10);
 
-        return view('post.adminindex',  compact('posts'));
+        return view('admin.index',  compact('posts'));
     }
 
     public function create(): View

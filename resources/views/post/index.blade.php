@@ -78,21 +78,23 @@
                                 Подробнее
                             </a>
 
-                            <a href="{{ route('admin.posts.edit', $post) }}"
-                               class="rounded-lg border border-gray-600 px-4 py-2 text-sm font-medium text-gray-300 transition hover:border-blue-500 hover:text-blue-400">
-                                Редактировать
-                            </a>
+                            @if (auth()->user()?->role === \App\Enum\UserRole::ADMIN)
+                                <a href="{{ route('admin.posts.edit', $post) }}"
+                                class="rounded-lg border border-gray-600 px-4 py-2 text-sm font-medium text-gray-300 transition hover:border-blue-500 hover:text-blue-400">
+                                    Редактировать
+                                </a>
 
-                            <form action="{{ route('admin.posts.destroy', $post) }}" method="POST">
-                                @csrf
-                                @method('DELETE')
+                                <form action="{{ route('admin.posts.destroy', $post) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
 
-                                <input
-                                    type="submit"
-                                    value="Удалить"
-                                    class="cursor-pointer rounded-lg border border-red-900/60 px-4 py-2 text-sm font-medium text-red-400 transition hover:border-red-500 hover:bg-red-500/10"
-                                >
-                            </form>
+                                    <input
+                                        type="submit"
+                                        value="Удалить"
+                                        class="cursor-pointer rounded-lg border border-red-900/60 px-4 py-2 text-sm font-medium text-red-400 transition hover:border-red-500 hover:bg-red-500/10"
+                                    >
+                                </form>
+                            @endif
 
                         </div>
                     </div>
@@ -119,24 +121,33 @@
             {{ $posts->withQueryString()->links() }}
         </div>
 
-        {{-- Создание поста --}}
-        <div class="mt-8 flex justify-center">
-            <a href="{{ route('admin.posts.create') }}"
-               class="rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-500">
-                Создать запись
-            </a>
+        {{-- Кнопки --}}
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+
+                <input
+                    type="submit"
+                    @auth value="Выйти из аккаунта" @endauth
+                    @guest value="Войти в аккаунт" @endguest
+                    class="rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-500 cursor-pointer"
+                >
+            </form>
+
+            @if (auth()->user()?->role === \App\Enum\UserRole::ADMIN)
+                <a href="{{ route('admin.posts.create') }}"
+                    class="inline-block rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-500">
+                    Создать запись
+                </a>
+
+                <a href="{{ route('admin.adminIndex') }}"
+                    class="inline-block rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-500">
+                    К админ-панели
+                </a>
+            @endif
+
         </div>
-
-        <form action="{{ route('logout') }}" method="POST" class="mt-8 flex justify-center">
-            @csrf
-
-            <input
-                type="submit"
-                @auth value="Выйти из аккаута" @endauth
-                @guest value="Войти в аккаут" @endguest
-                class="rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-500"
-            >
-        </form>
 
         @include('include.errors')
         @include('include.messages')

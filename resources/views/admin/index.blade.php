@@ -17,7 +17,7 @@
 
         <a href="{{ route('admin.posts.create') }}"
            class="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500">
-            + Создать запись
+            + Создать пост
         </a>
     </div>
 
@@ -153,7 +153,7 @@
                                 </a>
 
                                 <form action="{{ route('admin.posts.destroy', $post) }}" method="POST"
-                                      onsubmit="return confirm('Удалить эту запись?')">
+                                      onsubmit="return confirm('Удалить этот пост?')">
                                     @csrf
                                     @method('DELETE')
 
@@ -177,6 +177,24 @@
     <div class="mt-6">
         {{ $posts->withQueryString()->links() }}
     </div>
+
+    <div class="mt-8 flex justify-center">
+        <a href="{{ route('admin.adminUsers') }}"
+            class="rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-500">
+            К пользователям
+        </a>
+
+        <form action="{{ route('logout') }}" method="POST" >
+            @csrf
+
+            <input
+                type="submit"
+                @auth value="Выйти из аккаута" @endauth
+                class="rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-500"
+            >
+        </form>
+    </div>
+
 
 </main>
 

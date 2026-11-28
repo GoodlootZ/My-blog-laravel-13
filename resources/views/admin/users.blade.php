@@ -19,6 +19,16 @@
            class="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500">
             + Создать пост
         </a>
+
+        <form action="{{ route('logout') }}" method="POST"
+            class="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500">
+            @csrf
+
+            <input
+                type="submit"
+                @auth value="Выйти из аккаута" @endauth
+            >
+        </form>
     </div>
 
     {{-- Поиск --}}
@@ -126,21 +136,17 @@
         {{ $users->withQueryString()->links() }}
     </div>
 
-    <div class="mt-8 flex justify-center">
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-center">
         <a href="{{ route('admin.adminIndex') }}"
-            class="rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-500">
+            class="rounded-xl items-center bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-500">
             К постам
         </a>
 
-        <form action="{{ route('logout') }}" method="POST" >
-            @csrf
+        <a href="{{ route('posts.index') }}"
+            class="inline-block rounded-xl border border-gray-600 px-5 py-3 font-medium text-gray-300 transition hover:border-gray-500 hover:bg-gray-700">
+            Вернуться на главную
+        </a>
 
-            <input
-                type="submit"
-                @auth value="Выйти из аккаута" @endauth
-                class="rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-500"
-            >
-        </form>
     </div>
 
     <script>

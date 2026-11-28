@@ -10,14 +10,47 @@
 
     <div class="mx-auto max-w-6xl">
 
-        {{-- Заголовок и поиск --}}
+        {{-- Заголовок и авторизация --}}
         <div class="mb-10">
-            <h1 class="mb-6 text-3xl font-bold tracking-tight text-white">
-                Наши записи
-            </h1>
+
+            <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+
+                <h1 class="text-3xl font-bold tracking-tight text-white">
+                    Наши записи
+                </h1>
+
+                <div class="flex flex-wrap gap-3">
+
+                    @guest
+                        <a href="{{ route('login') }}"
+                        class="rounded-xl border border-gray-600 px-5 py-3 text-center font-medium text-gray-300 transition hover:border-blue-500 hover:text-blue-400">
+                            Войти
+                        </a>
+
+                        <a href="{{ route('register') }}"
+                        class="rounded-xl bg-blue-600 px-5 py-3 text-center font-medium text-white transition hover:bg-blue-500">
+                            Создать аккаунт
+                        </a>
+                    @endguest
+
+                    @auth
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+
+                            <input
+                                type="submit"
+                                value="Выйти из аккаунта"
+                                class="cursor-pointer rounded-xl border border-gray-600 px-5 py-3 font-medium text-gray-300 transition hover:border-red-500 hover:bg-red-500/10 hover:text-red-400"
+                            >
+                        </form>
+                    @endauth
+
+                </div>
+
+            </div>
 
             <form action="{{ route('posts.index') }}" method="GET"
-                  class="flex flex-col gap-3 sm:flex-row">
+                class="flex flex-col gap-3 sm:flex-row">
 
                 <input
                     type="text"
@@ -28,10 +61,10 @@
                 >
 
                 @if(request('q'))
-                <a href="{{ route('posts.index') }}"
-                   class="rounded-xl border border-gray-600 px-6 py-3 text-center font-medium text-gray-300 transition hover:border-gray-500 hover:bg-gray-700">
-                    Отмена
-                </a>
+                    <a href="{{ route('posts.index') }}"
+                    class="rounded-xl border border-gray-600 px-6 py-3 text-center font-medium text-gray-300 transition hover:border-gray-500 hover:bg-gray-700">
+                        Отмена
+                    </a>
                 @endif
 
                 <input
@@ -41,7 +74,9 @@
                 >
 
             </form>
+
         </div>
+
 
         {{-- Карточки постов --}}
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -116,37 +151,26 @@
 
         </div>
 
-        {{-- Пагинация --}}
-        <div class="mt-10 flex justify-center">
-            {{ $posts->withQueryString()->links() }}
-        </div>
+        {{-- Кнопки администратора --}}
+        @if (auth()->user()?->role === \App\Enum\UserRole::ADMIN)
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
 
-        {{-- Кнопки --}}
-        <div class="mt-8 flex flex-wrap justify-center gap-4">
-
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-
-                <input
-                    type="submit"
-                    @auth value="Выйти из аккаунта" @endauth
-                    @guest value="Войти в аккаунт" @endguest
-                    class="rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-500 cursor-pointer"
-                >
-            </form>
-
-            @if (auth()->user()?->role === \App\Enum\UserRole::ADMIN)
                 <a href="{{ route('admin.posts.create') }}"
-                    class="inline-block rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-500">
+                class="rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-500">
                     Создать запись
                 </a>
 
                 <a href="{{ route('admin.adminIndex') }}"
-                    class="inline-block rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-500">
+                class="rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-500">
                     К админ-панели
                 </a>
-            @endif
 
+            </div>
+        @endif
+
+        {{-- Пагинация --}}
+        <div class="mt-10 flex justify-center">
+            {{ $posts->withQueryString()->links() }}
         </div>
 
         @include('include.errors')
